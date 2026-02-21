@@ -1,0 +1,65 @@
+<section class="mb-3 d-flex gap-2">
+  <a class="btn btn-outline-secondary btn-sm" href="/clients/<%= clientt.id %>">Back to Profile</a>
+  <a class="btn btn-outline-secondary btn-sm" href="/clients">Back to Clients</a>
+</section>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-1">Edit Client</h2>
+    <p class="text-muted mb-3">Client ID: <strong><%= clientt.id %></strong></p>
+
+    <form method="POST" action="/clients/<%= clientt.id %>" novalidate>
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full Name</label>
+        <input
+          type="text"
+          class="form-control <%= errors.fullName ? 'is-invalid' : '' %>"
+          id="fullName"
+          name="fullName"
+          value="<%= clientt.fullName || '' %>"
+          required
+        />
+        <% if (errors.fullName) { %>
+          <div class="invalid-feedback"><%= errors.fullName %></div>
+        <% } %>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control <%= errors.email ? 'is-invalid' : '' %>"
+          id="email"
+          name="email"
+          value="<%= clientt.email || '' %>"
+          required
+        />
+        <% if (errors.email) { %>
+          <div class="invalid-feedback"><%= errors.email %></div>
+        <% } %>
+      </div>
+
+      <div class="mb-3">
+        <label for="riskCategory" class="form-label">Risk Category</label>
+        <select
+          class="form-select <%= errors.riskCategory ? 'is-invalid' : '' %>"
+          id="riskCategory"
+          name="riskCategory"
+          required
+        >
+          <option value="Low" <%= (clientt.riskCategory === 'Low') ? 'selected' : '' %>>Low</option>
+          <option value="Medium" <%= (clientt.riskCategory === 'Medium') ? 'selected' : '' %>>Medium</option>
+          <option value="High" <%= (clientt.riskCategory === 'High') ? 'selected' : '' %>>High</option>
+        </select>
+        <% if (errors.riskCategory) { %>
+          <div class="invalid-feedback"><%= errors.riskCategory %></div>
+        <% } %>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a class="btn btn-outline-secondary" href="/clients/<%= clientt.id %>">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

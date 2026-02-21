@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Primary navigation">
+  <div class="container">
+    <a class="navbar-brand" href="/">NorthStar</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
+            aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="primaryNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link <%= currentPath === '/' ? 'active' : '' %>"
+             href="/"
+             aria-current="<%= currentPath === '/' ? 'page' : false %>">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link <%= currentPath.startsWith('/clients') && currentPath !== '/clients/new' ? 'active' : '' %>"
+             href="/clients"
+             aria-current="<%= currentPath.startsWith('/clients') && currentPath !== '/clients/new' ? 'page' : false %>">
+            Clients
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link <%= currentPath === '/clients/new' ? 'active' : '' %>"
+             href="/clients/new"
+             aria-current="<%= currentPath === '/clients/new' ? 'page' : false %>">
+            Add Client
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link <%= currentPath.startsWith('/api') ? 'active' : '' %>"
+             href="/api/clients">
+            API
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link <%= currentPath.startsWith('/app') ? 'active' : '' %>"
+             href="/app">
+            Frontend
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
